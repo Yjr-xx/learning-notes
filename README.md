@@ -35,6 +35,8 @@ notes/        每周笔记（W1-W24）
 | `notes/w3-faster-rcnn对比.md` | 单阶段 vs 两阶段六项自述、Faster R-CNN 五步、四个必须懂的词、失败案例三条、遥感 OBB 差异 |
 | `notes/w4-transformer数据流图.md` | Transformer block 全流程：每步张量形状、除 √d_k / 位置编码 / 多头 / 残差各自解决什么、ViT 怎么接 |
 | `notes/w4-imp引言笔记.md` | IMP 引言：SGG 输出的三元组、同一对目标不同关系、场景图与消息传递 |
+| `notes/w5-cs231n-assignment1.md` | CS231n assignment 1：四个分类器实测对比（kNN/SVM/Softmax/两层网络）、调参曲线、向量化耗时、梯度校验 |
+| `notes/w5-dota数据集.md` | DOTA：2806 图 / 15 类 / 188282 实例、8 自由度四边形标注、与 STAR 的任务层级差别 |
 
 ## 代码
 
@@ -48,5 +50,6 @@ notes/        每周笔记（W1-W24）
 | `code/w2/loss_curve.txt` | 终端 ASCII loss 曲线（不依赖 matplotlib） |
 | `code/w2/detect.py` | YOLO 目标检测脚本（W3 使用） |
 | `code/w4/self_attention.py` | 手写 self-attention（纯 numpy，不依赖框架）：softmax、缩放点积、单头/多头、位置编码、causal mask，附断言校验 |
+| `code/w5/cs231n_assignment1.py` | CS231n assignment 1：kNN（三种距离实现）、SVM、Softmax、两层神经网络，含梯度校验与准确率对比 |
 | `notes/w1_practice.py` | 第一个跑通的脚本：认识 tensor 的 shape/dtype/device |
 
