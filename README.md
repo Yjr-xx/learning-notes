@@ -37,6 +37,8 @@ notes/        每周笔记（W1-W24）
 | `notes/w4-imp引言笔记.md` | IMP 引言：SGG 输出的三元组、同一对目标不同关系、场景图与消息传递 |
 | `notes/w5-cs231n-assignment1.md` | CS231n assignment 1：四个分类器实测对比（kNN/SVM/Softmax/两层网络）、调参曲线、向量化耗时、梯度校验 |
 | `notes/w5-dota数据集.md` | DOTA：2806 图 / 15 类 / 188282 实例、8 自由度四边形标注、与 STAR 的任务层级差别 |
+| `notes/w6-llm-api工程化.md` | LLM API 工程化：七条清单逐条落点、429 退避实测、temperature 0 与 1 的输出差异、token 与成本口径 |
+| `notes/w6-cs231n全量50000.md` | 全量 50,000 张对照：两层网络 36.6%→41.2%、线性 SVM 只涨 0.1 个百分点、耗时涨 33% |
 
 ## 代码
 
