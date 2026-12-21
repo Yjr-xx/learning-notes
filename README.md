@@ -39,6 +39,7 @@ notes/        每周笔记（W1-W24）
 | `notes/w5-dota数据集.md` | DOTA：2806 图 / 15 类 / 188282 实例、8 自由度四边形标注、与 STAR 的任务层级差别 |
 | `notes/w6-llm-api工程化.md` | LLM API 工程化：七条清单逐条落点、429 退避实测、temperature 0 与 1 的输出差异、token 与成本口径 |
 | `notes/w6-cs231n全量50000.md` | 全量 50,000 张对照：两层网络 36.6%→41.2%、线性 SVM 只涨 0.1 个百分点、耗时涨 33% |
+| `notes/w7-star数据与环境.md` | W7：组内 STAR 包实测（142 GB / 1,273 张 / 权重 13.4 GB）、Prompt 工程三版对照（v1 合规 0/20 → v2 20/20）、STAR 环境跑通（264 张测试图，0.81 s/img） |
 
 ## 代码
 
@@ -53,5 +54,6 @@ notes/        每周笔记（W1-W24）
 | `code/w2/detect.py` | YOLO 目标检测脚本（W3 使用） |
 | `code/w4/self_attention.py` | 手写 self-attention（纯 numpy，不依赖框架）：softmax、缩放点积、单头/多头、位置编码、causal mask，附断言校验 |
 | `code/w5/cs231n_assignment1.py` | CS231n assignment 1：kNN（三种距离实现）、SVM、Softmax、两层神经网络，含梯度校验与准确率对比 |
+| `code/w7/prompt_eval.py` | W7 Prompt 工程：20 条摘要 × 3 版 prompt，算 JSON 合规率 / 字段齐全率 / token 与成本 |
 | `notes/w1_practice.py` | 第一个跑通的脚本：认识 tensor 的 shape/dtype/device |
 
