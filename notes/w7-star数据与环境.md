@@ -37,8 +37,32 @@
 2. **先查 nvcc 再装 torch**——这周的教训是：先装 torch 后才发现系统只有 CUDA 12.x，等于多绕一步。下次装任何要编译的库之前，先把 `nvcc --version` / `gcc --version` / `python -V` 三行贴出来。
 3. **用 conda 隔离**：不碰已有 `~/venv/sgg`（Python 3.12 + torch 2.5.1，W3 建的），新建一个 py3.8 环境放 STAR 的老依赖。
 
-## 四、未完成
+## 四、Prompt 工程（已完成）
 
-- Prompt 工程：20 条摘要集与三版 prompt 已备好（arXiv 检索取前 20 条），但项目目录里的 DeepSeek 密钥返回 401、另一处配置缺 `base_url`，真实调用没跑成——下周补。
-- STAR 环境：torch 还在下载，mmcv/mmdet/mmrotate/apex 都没装。
-- 检测分支第一张图：还没跑。
+同一批 20 条摘要（arXiv 检索「scene graph generation」前 20 条）× 3 版 prompt，共 60 次真实调用（temperature 固定 0）：
+
+| 版本 | 可解析为 JSON | 四字段齐全 | 平均 token/次 | 约美元/次 |
+|---|---|---|---|---|
+| v1 只给任务描述 | 0/20 | 0/20 | 454.6 | 0.00031 |
+| v2 加 system 字段约束 | 20/20 | 20/20 | 298.4 | 0.00012 |
+| v3 = v2 + few-shot | 20/20 | 20/20 | 367.9 | 0.00014 |
+
+结论：合规率从 0 到 1 靠的是 system 里那一句字段约束，顺带 token 还省 34%；few-shot 没有增益，反而多 23% token。v1 会自己发明「研究目标/研究问题」这种 Markdown 表头。
+
+## 五、STAR 环境（已跑通）
+
+编译链按顺序解的几处坑：`Unknown CUDA arch (8.9)` → 设 `TORCH_CUDA_ARCH_LIST=8.0`；缺 `cuda_runtime.h` / `thrust/complex.h` / `cusparse.h` → conda 装 `cuda-cudart-dev`、`cuda-thrust`、`cuda-libraries-dev`；gcc 11 与 nvcc 11.4 不兼容（`__malloc__` 报错）→ conda 装 gcc 9.5 建软链；`apex` 目录是空 submodule → 写最小桩（`float_function` 透传、`initialize` 返回二元组）；mmrotate 的 mmcv 版本上限 1.6.0 → 改 1.8.0；numpy 1.24.4 → 降回 1.23.5；`roted_RS` 只有 `.pyc` → 复制到同级可直接导入；`GLOVE_DIR` 要指向 `/data2/yjr/STAR_SGG/glove`。
+
+跑通命令（L20 上）：
+
+```bash
+PYTHONPATH=/home/yjr/code/SGG-ToolKit \
+python tools/relation_train_net.py \
+  --config-file configs/e2e_relation_X_101_32_8_FPN_1x_trans_base.yaml \
+  --mm_config configs/RSOBB/STAR_obb_predcls_sgcls.py \
+  --mm_weight /data2/yjr/STAR_SGG/OBB_swin_L_OBD.pth \
+  Only_test True test_outpath /home/yjr/star_test_out \
+  GLOVE_DIR /data2/yjr/STAR_SGG/glove
+```
+
+结果：264 张测试图，总 4 分 19 秒（0.81 s/img），输出 `/home/yjr/star_test_out/eval_results.pytorch`（3.3 GB）与 `visual_info.json`（第一张 `0004.png` 给出 269 个目标框）。
