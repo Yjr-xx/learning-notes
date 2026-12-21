@@ -13,7 +13,7 @@
 | glove | 4.8 GB（另有 glove.zip 3.4 GB） | `du -sh` |
 | 标注 / 属性 JSON | 65–297 MB 不等 | `object.json` `relationship.json` `attributes.json` `STAR_*_v1.json` |
 
-结论：**数据不用再从官网下**。组内两份包内容完整，拷到 `/data2/yjr/STAR_SGG` 即可（rsync，已到位 137 GB / 142 GB）。
+结论：**数据不用再从官网下**。组内两份包内容完整，拷到 `/data2/yjr/STAR_SGG` 即可（rsync 已完成，实测 142 GB，与源一致）。
 
 ## 二、环境：先摸清底牌再装
 
@@ -27,7 +27,7 @@
 | gcc | 11.4.0 | 比官方那个年代的 7/8 新，可能对老 CUDA 代码不友好 |
 | nvcc | 只有 **CUDA 12.2 / 12.4**，**没有 11.0** | 这是本周发现的真卡点：`torch 1.7.1+cu110` 的扩展（apex、mmcv-full）要匹配 11.0 的 nvcc |
 
-进行中的动作：`pip install torch==1.7.1+cu110 torchvision==0.8.2+cu110`（wheel 1.16 GB，下载中）。
+已装好：`torch 1.7.1+cu110`（`import torch` 实测 1.7.1+cu110），下一个要攻克的是编译依赖。
 
 下周准备：用 conda 装 `cuda-nvcc` 11 或从 conda-forge 拿 toolkit 绕开 nvcc 版本问题；若仍不行，记下卡点和已尝试的办法。
 
