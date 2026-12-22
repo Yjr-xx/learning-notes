@@ -13,7 +13,7 @@
 | glove | 4.8 GB（另有 glove.zip 3.4 GB） | `du -sh` |
 | 标注 / 属性 JSON | 65–297 MB 不等 | `object.json` `relationship.json` `attributes.json` `STAR_*_v1.json` |
 
-结论：**数据不用再从官网下**。组内两份包内容完整，拷到 `/data2/yjr/STAR_SGG` 即可（rsync 已完成，实测 142 GB，与源一致）。
+结论：**数据不用再从官网下，也不必拷**。组内两份包内容完整，用软链接指向即可：`ln -s /data/hsf/data/benchmark /data2/yjr/STAR_SGG`。2026-12-22 按老师反馈改：自己 rsync 拷的 142 GB 已删，软链只读、不改源数据（`/data2` 占用从 143 GB 降到 1.3 GB）。
 
 ## 二、环境：先摸清底牌再装
 
@@ -33,7 +33,7 @@
 
 ## 三、时间与顺序上的经验
 
-1. **先 `du -sh` 再拷**——142 GB 用 rsync 拷了十几分钟，先看空间（`/data2` 5.5 T 剩余）能避免中途失败。
+1. **先查组里有没有，别急着拷**——已有的数据集用 `ln -s` 软链接指向（老师 12-22 的提醒），rsync 142 GB 既费时间又占空间；确实要下载之前再先用 `du -sh` 看空间。
 2. **先查 nvcc 再装 torch**——这周的教训是：先装 torch 后才发现系统只有 CUDA 12.x，等于多绕一步。下次装任何要编译的库之前，先把 `nvcc --version` / `gcc --version` / `python -V` 三行贴出来。
 3. **用 conda 隔离**：不碰已有 `~/venv/sgg`（Python 3.12 + torch 2.5.1，W3 建的），新建一个 py3.8 环境放 STAR 的老依赖。
 
@@ -66,3 +66,11 @@ python tools/relation_train_net.py \
 ```
 
 结果：264 张测试图，总 4 分 19 秒（0.81 s/img），输出 `/home/yjr/star_test_out/eval_results.pytorch`（3.3 GB）与 `visual_info.json`（第一张 `0004.png` 给出 269 个目标框）。
+
+## 六、教训（2026-12-22，老师周报后反馈）
+
+原话：已有的数据集不用拷贝，太占地方了，可以修改代码路径直接读别人的数据，或者用 `ln -s` 软链接到自己路径下，只是不能改（也不需要改）数据。
+
+做法：`rm -rf /data2/yjr/STAR_SGG`（删 142 GB 拷贝）→ `ln -s /data/hsf/data/benchmark /data2/yjr/STAR_SGG`；`paths_catalog.py` 的 `DATA_DIR` 不用改（软链透明）；经软链可读 1,273 张图、h5 存在、写权限 False（只读）。
+
+下次规则：**先 `ls /data` 看有没有 → 有就 `ln -s`，不 rsync**。
